@@ -1,0 +1,159 @@
+/* SimpleChart.css */
+.simple-chart-container {
+  width: 100%;
+  position: relative;
+  background-color: var(--bg-card, #ffffff);
+  border-radius: var(--radius-lg, 8px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.simple-chart-wrapper {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  padding: 1rem;
+  min-height: 0;
+}
+
+.simple-chart-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.simple-chart-grid line {
+  stroke-dasharray: 1, 1;
+}
+
+.simple-chart-line polyline {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.simple-chart-bars rect {
+  transition: all 0.3s ease;
+}
+
+.simple-chart-bars rect:hover {
+  opacity: 1;
+  transform: scaleY(1.05);
+  transform-origin: bottom;
+}
+
+.simple-chart-point {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.simple-chart-point:hover {
+  r: 2.5;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.simple-chart-labels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.simple-chart-y-labels {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.simple-chart-y-label {
+  font-size: 0.75rem;
+  color: var(--text-muted, #6B7280);
+  font-weight: 500;
+  text-align: right;
+  padding-right: 0.5rem;
+}
+
+.simple-chart-x-labels {
+  position: absolute;
+  bottom: 0;
+  left: 2rem;
+  right: 0;
+  height: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.simple-chart-x-label {
+  font-size: 0.75rem;
+  color: var(--text-muted, #6B7280);
+  font-weight: 500;
+  text-align: center;
+  transform: rotate(-45deg);
+  transform-origin: center;
+  white-space: nowrap;
+  max-width: 3rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.simple-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted, #6B7280);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .simple-chart-wrapper {
+    padding: 0.5rem;
+  }
+  
+  .simple-chart-y-labels {
+    width: 1.5rem;
+  }
+  
+  .simple-chart-x-labels {
+    left: 1.5rem;
+    height: 1.5rem;
+  }
+  
+  .simple-chart-y-label,
+  .simple-chart-x-label {
+    font-size: 0.625rem;
+  }
+  
+  .simple-chart-x-label {
+    max-width: 2rem;
+  }
+}
+
+/* Animation for loading state */
+@keyframes chart-loading {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.simple-chart-container {
+  animation: chart-loading 0.5s ease-out;
+}
